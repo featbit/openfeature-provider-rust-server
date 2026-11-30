@@ -405,7 +405,7 @@ dependencies = [
 
 [[package]]
 name = "featbit-openfeature-provider"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "axum",
  "env_logger",
@@ -430,9 +430,9 @@ dependencies = [
 
 [[package]]
 name = "featbit-server-sdk"
-version = "0.2.1"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da3c9eea33d861a01946d2c9bd30be8028c61f0e125ec86ac00c5ce6efc14f62"
+checksum = "07cfc3fc054cff0dab742cedf8f70d64f40bdb356a946fb6cee3a0c494d55f76"
 dependencies = [
  "arc-swap",
  "bytes",
@@ -455,9 +455,9 @@ dependencies = [
 
 [[package]]
 name = "featbit-server-sdk-opentelemetry"
-version = "0.2.1"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "beeca8ad1465890cd0a61ae24cd3d7ff6fab1bedfbc6396c53420cf1ae1e9039"
+checksum = "f0f6f611a66441fe20754aa675f9213b74db8fbd3f2023df8260ab882e5e2c50"
 dependencies = [
  "featbit-server-sdk",
  "opentelemetry",
