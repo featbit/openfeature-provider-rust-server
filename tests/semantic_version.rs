@@ -37,6 +37,10 @@ async fn semantic_version_rules_preserve_openfeature_values_variants_and_reasons
         "segment",
         &json!({"property":"User is in segment","op":"IsOneOf","value":"[\"versions\"]"}),
     ));
+    flags.push(flag(
+        "segment-null-op",
+        &json!({"property":"User is in segment","op":null,"value":"[\"versions\"]"}),
+    ));
     let bootstrap = json!({"messageType":"data-sync","data":{"eventType":"full","featureFlags":flags,
         "segments":[{"id":"versions","updatedAt":1,"included":[],"excluded":[],"rules":[{"conditions":[
             {"property":"appVersion","op":"SemVerBiggerEqualThan","value":"4"},
@@ -65,8 +69,8 @@ async fn semantic_version_rules_preserve_openfeature_values_variants_and_reasons
         if let Some(version) = version {
             context = context.with_custom_field("appVersion", version);
         }
-        for key in operators.into_iter().chain(["segment"]) {
-            let expected = if key == "segment" {
+        for key in operators.into_iter().chain(["segment", "segment-null-op"]) {
+            let expected = if key.starts_with("segment") {
                 segment
             } else {
                 comparison.is_some_and(|c| match key {
